@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RJ Trust Training Guide - Senior Manager, Regulatory Capital & Liquidity</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      font-family: 'Playfair Display', Georgia, serif;
+      min-height: 100vh;
+      transition: background 0.4s, color 0.3s
+    }
+
+    .sans {
+      font-family: 'DM Sans', 'Helvetica Neue', sans-serif
+    }
+
+    button {
+      cursor: pointer;
+      font-family: 'DM Sans', 'Helvetica Neue', sans-serif
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px
+    }
+
+    .narrow {
+      max-width: 700px
+    }
+
+    .center {
+      text-align: center
+    }
+
+    /* Theme toggle */
+    #themeToggle {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(12px);
+      border: 1px solid;
+      transition: all 0.3s
+    }
+
+    /* Grid */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px
+    }
+
+    .card {
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid;
+      transition: all 0.3s
+    }
+
+    .card-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 28px;
+      overflow-x: auto;
+      border-bottom: 2px solid
+    }
+
+    .tab {
+      padding: 12px 20px;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      margin-bottom: -2px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s
+    }
+
+    /* Progress bar */
+    .progress-track {
+      height: 3px;
+      border-radius: 2px;
+      margin-bottom: 32px
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.4s
+    }
+
+    /* Quiz options */
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      transition: all 0.2s;
+      border: 1px solid
+    }
+
+    .option-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0
+    }
+
+    /* Flashcard */
+    .flashcard {
+      border-radius: 16px;
+      padding: 36px;
+      cursor: pointer;
+      min-height: 280px;
+      transition: border-color 0.3s;
+      border: 1px solid
+    }
+
+    /* Scenario points */
+    .reveal-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      text-align: left;
+      transition: all 0.3s;
+      border: 1px solid
+    }
+
+    /* Tag */
+    .tag {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      border: 1px solid;
+      display: inline-block
+    }
+
+    /* Responsive */
+    @media(max-width:600px) {
+      .module-grid {
+        grid-template-columns: 1fr
+      }
+
+      .container {
+        padding: 24px 16px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app"></div>
+  <script>
+    // ===== ALL DATA =====
+    const JOB_POSTING = { title: "Senior Manager, Regulatory Capital, and Liquidity - RJ Trust", requisition: "R-0009556", location: "Saint Petersburg, Florida", type: "Full time", workstyle: "Resident", travel: "Less than 25%", applied: "March 4, 2026", summary: "Under general direction, the Senior Manager of Regulatory Capital and Liquidity will be responsible for capital and liquidity risk management, as well as regulatory reporting for a national trust bank. This role requires expertise in financial regulations, capital planning, and liquidity oversight, with a strong focus on forecasting, stress testing, and budgeting. The Senior Manager will collaborate with senior leadership, risk management, finance, and IT to ensure compliance, optimize capital structure, and support the bank\u2019s financial resilience.", duties: ["Lead the execution of capital and liquidity risk management strategies in alignment with regulatory requirements and internal risk appetite.", "Oversee the preparation and submission of regulatory reports (e.g., FFIEC) ensuring accuracy, timeliness, and compliance.", "Implement capital planning strategies, including internal capital adequacy assessments and contingency funding plans.", "Prepare short- and long-term liquidity projections to support proactive financial planning, while continuously monitoring liquidity positions and key risk indicators (KRIs).", "Manage business unit-level liquidity forecasting and stress testing initiatives, including the preparation of scenario models and documentation of assumptions.", "Identify and implement process improvements to enhance efficiency, accuracy, and control in capital, liquidity and regulatory reporting functions.", "Lead the Capital Planning Committee (CPC) with analysis, reporting, and recommendations.", "Participate in strategic planning and analysis and special projects.", "Manage and execute on the annual budgeting process aligning with strategic business goals.", "Review financial performance results, analyze variances to budget, and provide actionable insights to executive leadership.", "Partner with the Office of Oversight & Control to conduct market benchmarking and peer analysis.", "Collaborate with IT, Operations, and other departments on firm-wide initiatives impacting financial and regulatory reporting.", "Maintain strong communication with business units to assess the financial impact of new products, contracts, or operational changes."], knowledge: ["Company's working structure, policies, mission, and strategies.", "Advanced accounting concepts, practices and procedures.", "Financial Services and Treasury Operations.", "Statistical Modeling and Methods.", "Controls and implementation of controls as they relate to regulatory reporting."], skills: ["Reviewing, interpreting and analyzing financial statements.", "Project management.", "Preparing management reports.", "Promoting effective coordination between department and other functional areas.", "Interpreting and applying policies and procedures.", "Establishing departmental objectives.", "Strong analytical and financial modeling skills, including stress testing and scenario analysis.", "Excellent communication and leadership skills, with the ability to influence across functions and levels."], abilities: ["Plan, assign, monitor, review, evaluate and lead the work of others.", "Establish and communicate clear directions and priorities.", "Lead meetings and contribute to team efforts.", "Implement changes to standard procedures when required.", "Communicate effectively and professionally, both orally and in writing, with all organizational levels.", "Explain or clarify financial and regulatory information to all levels of management."], certs: "MBA, CPA or CFA preferred. Series 99, or ability to obtain within 120 days (as required by FINRA), may be required.", education: "Bachelor's: Accounting, Business Administration, or Finance", experience: "General Experience - 10 to 15 years, Manager Experience - 6 to 10 years", values: ["Develop - Grow professionally and inspire others to do the same", "Collaborate - Work with and through others to achieve desired outcomes", "Decide - Make prompt, pragmatic choices and act with the client in mind", "Deliver - Take ownership and hold themselves and others accountable for delivering results that matter", "Improve - Contribute to the continuous evolution of the firm"] };
+
+    const MODULES = [
+      {
+        id: "trust-bank", title: "Trust Bank Business Model", icon: "\u{1F3E6}", color: "#1B3A5C", lightColor: "#2a5a8c",
+        flashcards: [
+          { q: "How does a Trust Bank differ from a Commercial Bank?", a: "A Commercial Bank takes deposits and lends them out for profit (credit risk). A Trust Bank holds and manages clients' money in a fiduciary capacity, charging fees for the service \u2014 it does NOT make large loans. Think: valet service vs. rental car company." },
+          { q: "What are the primary risks for a Trust Bank like RJ Trust?", a: "1) Operational Risk \u2014 mistakes in managing client assets leading to lawsuits. A single catastrophic trade error can wipe out a quarter's earnings.\n2) Market Risk \u2014 market declines reduce trust account values, shrinking fee income.\nCredit Risk is LOW because Trust Banks don't do heavy lending." },
+          { q: "How does RJ Trust generate revenue?", a: "Fee-based income (Non-Interest Income) from fiduciary services \u2014 managing trusts, estates, and investment portfolios. Revenue is calculated as a percentage of AUM. If AUM drops 20%, fee revenue drops ~20%. This makes Market Risk the key revenue threat." },
+          { q: "Why do Trust Banks typically have very high capital ratios vs. Commercial Banks?", a: "Capital ratios = Capital / RWA. Since Trust Banks don't hold massive loan portfolios, their RWA denominator is tiny, causing the ratio to appear artificially high. Their assets are mostly off-balance sheet fiduciary assets." },
+          { q: "What is Schedule RC-T and why is it heavily scrutinized?", a: "RC-T is the FFIEC Call Report schedule unique to Trust Banks. It breaks down the volume, types of accounts, and gross fiduciary income. It shows regulators the bank's operational complexity and risk footprint \u2014 what kind of wealth they manage (corporate trusts vs. personal estates)." },
+          { q: "What distinguishes 'Managed' from 'Non-Managed' fiduciary assets on RC-T?", a: "Managed assets: the bank has discretionary investment authority (makes investment decisions). Non-Managed: execution/custody only.\n\nManaged assets carry HIGHER fiduciary liability because the bank makes the decisions. Regulators require capital buffers reflecting this elevated operational and legal risk." },
+          { q: "What is a 'Sweep Account' in Trust Bank liquidity?", a: "A mechanism to automatically transfer uninvested client cash balances into interest-bearing bank deposit accounts. Sweeps provide yield to clients and a stable funding source for the bank, but must be closely monitored for sudden outflow risks \u2014 they are rate-sensitive." },
+          { q: "Which regulatory body is the primary examiner for a National Trust Bank?", a: "The OCC (Office of the Comptroller of the Currency). A national bank charter, including national trust banks, falls under the OCC's strict supervisory jurisdiction. The OCC places heavy emphasis on fiduciary controls and trust activities." },
+          { q: "How does 'Fiduciary Duty' alter the standard bank run scenario?", a: "Institutional fiduciary clients (like pension funds) may be legally MANDATED to pull their funds immediately at the first sign of bank distress. Their own fiduciary duties require them to flee to safety instantly, making trust deposit run-off rates incredibly aggressive compared to retail deposits." },
+          { q: "How does a rising interest rate environment affect a Trust Bank's NIM?", a: "It generally EXPANDS NIM initially due to 'deposit lag' \u2014 asset yields (Treasury portfolio) rise faster than deposit payout rates (sweep accounts). Trust banks benefit from 'sticky' deposits. The bank pockets the spread until it eventually raises client sweep rates." }
+        ], quiz: [
+          { q: "Which revenue stream constitutes the vast majority of income for a national Trust Bank?", options: ["Net Interest Income from commercial lending", "Non-Interest Income from fiduciary and asset management fees", "Proprietary trading gains", "Interchange fees from retail banking"], correct: 1, explanation: "Trust banks don't have large loan portfolios. Their primary revenue engine is fee-based income, calculated as a percentage of AUM." },
+          { q: "If a Trust Bank's AUM drops by 20% due to a market correction, what is the immediate risk impact?", options: ["Credit Risk increases exponentially", "Market Risk directly compresses fee revenue, threatening capital generation", "The LCR denominator strictly decreases", "Interest rate risk is eliminated"], correct: 1, explanation: "Since fees are tied to AUM, a market crash directly hits the bottom line (Market Risk). Less revenue means lower retained earnings, suppressing capital generation." },
+          { q: "What distinguishes 'Managed' from 'Non-Managed' fiduciary assets on Schedule RC-T?", options: ["Managed assets are insured by the FDIC", "The bank has discretionary investment authority over Managed assets; Non-Managed are custody only", "Managed assets sit on the balance sheet", "Non-Managed assets do not generate any fee income"], correct: 1, explanation: "Managed assets carry higher fiduciary liability because the bank makes the investment decisions. Regulators require capital buffers reflecting this elevated risk." },
+          { q: "Why do Trust Banks typically have very high capital ratios compared to Commercial Banks?", options: ["They are required to hold 20% CET1 minimums by law", "Their assets are mostly off-balance sheet, resulting in very low RWA", "They issue massive amounts of common stock", "They do not pay dividends to holding companies"], correct: 1, explanation: "Capital ratios = Capital / RWA. Since Trust Banks don't hold massive loan portfolios, their RWA denominator is tiny." },
+          { q: "What is a 'Sweep Account' in the context of Trust Bank liquidity?", options: ["An account used to pay executive bonuses", "A mechanism to auto-transfer uninvested client cash into interest-bearing deposit accounts", "A general ledger reconciliation account", "An account for clearinghouse margin calls"], correct: 1, explanation: "Sweep programs provide yield to clients and funding for the bank, but must be monitored for sudden outflows since they are highly rate-sensitive." },
+          { q: "Which regulatory body is the primary chartering authority for a National Trust Bank?", options: ["SEC", "CFTC", "OCC (Office of the Comptroller of the Currency)", "FINRA"], correct: 2, explanation: "A national bank charter falls under the OCC's strict supervisory jurisdiction, with heavy emphasis on fiduciary controls." },
+          { q: "What is the primary driver of Operational Risk for a Trust Bank?", options: ["Loan defaults in commercial real estate", "Mistakes in trade execution, breaches of trust agreements, and resulting litigation", "Fluctuations in the SOFR rate", "Counterparty default in the derivatives market"], correct: 1, explanation: "The risk of human error or system failure managing someone else's wealth is the existential threat. A single catastrophic trade error can wipe out a quarter's earnings." },
+          { q: "In a rising interest rate environment, a Trust Bank's NIM typically:", options: ["Compresses immediately", "Expands initially due to 'deposit lag' \u2014 asset yields rise faster than deposit payout rates", "Has zero effect because Trust Banks don't earn interest", "Causes an immediate drop in HQLA value"], correct: 1, explanation: "Trust banks benefit from 'sticky' deposits. When rates rise, they earn more on Treasuries immediately but raise sweep rates slowly, pocketing the spread." },
+          { q: "Why is Schedule RC-T heavily scrutinized by examiners?", options: ["It is the only schedule that calculates CET1", "It breaks down account volume, types, and fiduciary income \u2014 showing operational complexity", "It tracks the bank's physical real estate holdings", "It calculates the LCR"], correct: 1, explanation: "RC-T shows regulators exactly what kind of wealth the bank manages, which dictates examiner scrutiny." },
+          { q: "How does Fiduciary Duty alter the standard bank run scenario?", options: ["It prevents clients from withdrawing for 90 days", "Institutional clients may be legally mandated to pull funds immediately, accelerating liquidity drain", "It guarantees FDIC insurance above $250k", "It requires the Fed to backstop all deposits"], correct: 1, explanation: "Fiduciary clients can't 'wait and see' during a crisis. Their own duties require them to flee instantly, making run-off rates incredibly aggressive." }
+        ]
+      },
+      {
+        id: "liquidity", title: "Liquidity Management", icon: "\u{1F4A7}", color: "#0D6E6E", lightColor: "#0a8a8a",
+        flashcards: [
+          { q: "What is the Liquidity Coverage Ratio (LCR)?", a: "LCR = HQLA / Net Cash Outflows over 30 days. Must be >= 100%.\n\nIt's the bank's '30-day survival kit.' If clients panic for 30 days, can we pay everyone? If the ratio is above 100%, we survive without needing a government bailout." },
+          { q: "What qualifies as HQLA and what are the caps?", a: "Level 1: U.S. Treasuries, central bank reserves (0% haircut)\nLevel 2A: GSE debt, investment-grade corporates (15% haircut)\nLevel 2B: lower-rated corporates, equities (50% haircut)\n\nCRITICAL: Level 2 assets are CAPPED at 40% of total HQLA. Banks must rely primarily on Level 1 assets." },
+          { q: "What are Net Cash Outflows and why are inflows capped at 75%?", a: "Total expected cash leaving the bank during a 30-day stress period, minus expected inflows (CAPPED at 75% of outflows).\n\nThe 75% cap prevents banks from gaming the ratio by assuming unrealistic inflows. It forces a minimum absolute floor of liquid assets." },
+          { q: "For a Trust Bank, what drives liquidity stress?", a: "Sudden client demands to withdraw trust assets, estate distributions, fiduciary obligations coming due, litigation settlements, and institutional clients fleeing due to fiduciary duty.\n\nIt's less about retail deposit runs and more about fiduciary cash demands and 'hot money' sweep account outflows." },
+          { q: "What is NSFR and how does it differ from LCR?", a: "Net Stable Funding Ratio = Available Stable Funding / Required Stable Funding. Must be >= 100%.\n\nLCR = 30-day 'heart attack' survival metric\nNSFR = 1-year structural funding stability\n\nNSFR ensures the bank isn't funding 10-year illiquid investments with overnight wholesale cash." },
+          { q: "What is the FR 2052a report?", a: "The Complex Institution Liquidity Monitoring Report filed with the Fed. Requires HIGHLY GRANULAR daily/monthly data segmented by product, currency, maturity, and counterparty type.\n\nDemands massive data lineage capabilities to map thousands of sub-ledger balances into exact regulatory taxonomy buckets." },
+          { q: "What are 'Early Warning Indicators' (EWIs) for Liquidity?", a: "Metrics monitored daily/weekly to spot a crisis before it hits:\n\u2022 Sudden spikes in trust account closures\n\u2022 Drop in the bank's credit rating\n\u2022 Rapid increase in wholesale funding costs\n\u2022 Unusual volume of estate distributions\n\nEWIs trigger escalation protocols and potentially activate the CFP." },
+          { q: "What is the 'Survival Horizon' in a Liquidity Stress Test?", a: "The number of consecutive days a bank can operate with positive projected cash balances under severe stress before needing emergency central bank funding.\n\nThis is the ultimate output of an LST. Management must ensure this horizon meets or exceeds risk appetite (typically >30 days)." },
+          { q: "Why do 'Brokered Deposits' carry much higher run-off rate assumptions?", a: "Brokered deposits are highly rate-sensitive 'hot money' chased by yield. The broker will instantly move funds to another bank if rates drop or risk appears.\n\nRegulators view them as highly unstable wholesale funding. In a crisis, a massive percentage vanishes immediately." },
+          { q: "What is Intraday Liquidity Risk?", a: "The inability to fund payment and settlement obligations at the exact minute they are due during the business day, causing gridlock.\n\nTrust banks process thousands of high-value wires and settlements daily. If they lack intraday cash buffers, it causes cascading failures across counterparties." },
+          { q: "Why do risk managers apply 'haircuts' to Level 2 HQLA?", a: "To account for the 'fire sale' price discount required to liquidate corporate bonds or MBS quickly when market liquidity has dried up.\n\nIn a systemic crisis, there are few buyers. If you need cash today, you sell at a steep discount to par. Haircuts model this expected loss." },
+          { q: "How do encumbered vs. unencumbered assets differ for HQLA?", a: "Example: $100M in Treasuries. $20M pledged to central bank (undrawn) = still UNENCUMBERED. $30M pledged to clear repo trades = ENCUMBERED and excluded.\n\nOnly unencumbered assets count as HQLA. Assets pledged to clearinghouses are strictly encumbered." }
+        ], quiz: [
+          { q: "A bank has $120M in HQLA and $100M in Net Cash Outflows. What is its LCR?", options: ["80%", "100%", "120%", "83%"], correct: 2, explanation: "LCR = $120M / $100M = 120%. Exceeds the 100% minimum \u2014 the bank survives the 30-day stress scenario." },
+          { q: "What is the maximum percentage of total HQLA that can be Level 2A and 2B combined?", options: ["15%", "40%", "50%", "100%"], correct: 1, explanation: "Regulators cap Level 2 at 40% to ensure banks rely primarily on Level 1 assets (cash and Treasuries) with guaranteed liquidity." },
+          { q: "Under LCR rules, what is the regulatory cap on Cash Inflows?", options: ["Cannot exceed 50% of outflows", "Cannot exceed 75% of outflows", "Inflows are uncapped", "Must perfectly match outflows"], correct: 1, explanation: "The 75% cap prevents banks from relying entirely on expected incoming payments. It forces a minimum absolute floor of liquid assets." },
+          { q: "What differentiates the NSFR from the LCR?", options: ["NSFR measures 30-day survival; LCR measures 1-year", "NSFR only applies to European banks", "NSFR measures 1-year structural funding to ensure long-term assets are funded by stable liabilities", "NSFR only tracks off-balance sheet metrics"], correct: 2, explanation: "LCR is the 30-day 'heart attack' survival metric. NSFR ensures the bank isn't funding 10-year investments with overnight cash." },
+          { q: "In a Liquidity Stress Test, what is the 'Survival Horizon'?", options: ["Time until next regulatory exam", "Days the bank can operate with positive cash under severe stress before needing emergency funding", "A flat 90-day requirement", "Maturity of the longest-dated bond"], correct: 1, explanation: "The survival horizon is the ultimate LST output. Management must ensure it meets or exceeds risk appetite (typically >30 days)." },
+          { q: "Why do Brokered Deposits carry much higher run-off rate assumptions in LCR?", options: ["They are not legally binding", "They are highly rate-sensitive 'hot money' that will instantly move to another bank", "They are immune to FDIC insurance", "They are held in foreign currencies"], correct: 1, explanation: "Brokered deposits are highly rate-sensitive. In a crisis, a massive percentage vanishes as brokers chase better yields." },
+          { q: "What is Intraday Liquidity Risk?", options: ["Risk of a market crash at noon", "Inability to fund payment obligations at the exact minute they're due during the business day", "Risk of rates changing between 9 AM and 5 PM", "The daily LCR calculation"], correct: 1, explanation: "Trust banks process thousands of high-value wires daily. Without intraday buffers, cascading failures hit counterparties." },
+          { q: "On the FR 2052a, how granular is the data required?", options: ["High-level quarterly averages", "Transaction-level for every customer", "Highly granular daily/monthly by product, currency, maturity, and counterparty type", "A single consolidated LCR percentage"], correct: 2, explanation: "The FR 2052a demands massive data lineage capabilities to map thousands of sub-ledger balances into exact regulatory taxonomy buckets." },
+          { q: "Why are 'haircuts' applied to Level 2 assets when monetizing HQLA under stress?", options: ["Tax implications", "Fire-sale discount to liquidate quickly in dried-up markets", "OCC mandates a 50% fine on all sales", "To intentionally lower capital ratios"], correct: 1, explanation: "In a systemic crisis with few buyers, selling at a steep discount to par is necessary. Haircuts model this expected loss." }
+        ]
+      },
+      {
+        id: "capital", title: "Regulatory Capital & ICAAP", icon: "\u{1F6E1}\uFE0F", color: "#7B2D26", lightColor: "#a03830",
+        flashcards: [
+          { q: "What elements comprise CET1 capital?", a: "Common stock, retained earnings, and Accumulated Other Comprehensive Income (AOCI).\n\nCET1 is the highest quality, most loss-absorbing capital. It represents the true equity buffer from shareholders and historical profits. Minimum: 4.5% of RWA." },
+          { q: "Explain the full Capital Ratio framework.", a: "CET1 Ratio = CET1 Capital / RWA (min 4.5%)\nTier 1 Ratio = (CET1 + AT1) / RWA (min 6%)\nTotal Capital Ratio = (Tier 1 + Tier 2) / RWA (min 8%)\n\nPlus 2.5% Capital Conservation Buffer = effective CET1 minimum of 7%.\nBreach the buffer? Restrictions on dividends, buybacks, and bonuses." },
+          { q: "What is Risk-Weighted Assets (RWA)?", a: "Assets adjusted by risk level:\nCash = 0%, Treasuries = 0%, Residential mortgages = 50%, Commercial loans = 100%\n\nRWA is the DENOMINATOR in capital ratios. Lower RWA = need less capital. This is why Trust Banks (low loan books) have high capital ratios." },
+          { q: "What is ICAAP?", a: "Internal Capital Adequacy Assessment Process \u2014 a holistic internal review ensuring the bank holds sufficient capital for ALL material risks, including those NOT fully captured by standardized regulations.\n\nRegulatory minimums are the floor. ICAAP ensures internal 'shock absorbers' survive bank-SPECIFIC disasters." },
+          { q: "How does ICAAP differ for a Trust Bank vs. Commercial Bank?", a: "Trust Bank ICAAP focuses on:\n\u2022 Operational risk (fiduciary errors, litigation)\n\u2022 Market risk (AUM-driven fee income volatility)\n\u2022 Reputational risk\n\nLess emphasis on credit risk. Must capture trust-specific scenarios like reputational crisis causing institutional client flight." },
+          { q: "How do off-balance sheet commitments become RWA?", a: "Through Credit Conversion Factors (CCFs). An unfunded line of credit is multiplied by a CCF to get a credit equivalent, then multiplied by the risk weight.\n\nEven if money hasn't been lent, the bank has a legal commitment. CCFs quantify draw probability during stress." },
+          { q: "How is Operational Risk capital calculated for a fee-heavy Trust Bank?", a: "Through the Business Indicator (BI) approach, applying a multiplier to a financial statement proxy driven heavily by fee, commission, and dividend income.\n\nSince Trust Banks lack large loan books, regulators use HIGH FEE INCOME as a proxy for operational complexity, mandating higher capital." },
+          { q: "How do unrealized losses on AFS securities impact capital?", a: "For banks subject to AOCI opt-out removal: unrealized losses flow through AOCI and DIRECTLY reduce CET1, even without selling the bonds.\n\nThis was a major factor in the 2023 regional banking crisis \u2014 Treasuries losing value due to rising rates eroded capital." },
+          { q: "What is 'Model Risk' in capital stress testing?", a: "The risk that models used to forecast losses are fundamentally flawed, use incorrect assumptions (wrong deposit betas), or are misapplied, leading to artificially inflated capital ratios.\n\nRegulators demand independent Model Risk Management (MRM) to validate stress testing formulas." },
+          { q: "What is Economic Capital vs. Regulatory Capital?", a: "Regulatory Capital: legal minimum required by OCC (standardized formula)\nEconomic Capital: bank's OWN internal calculation for its unique risk profile at a specific confidence interval.\n\nEconomic Capital is bespoke and sophisticated \u2014 central to the ICAAP framework." },
+          { q: "What is the 'Severely Adverse' cascading effect on a Trust Bank?", a: "AUM deflates \u2192 Fee income drops \u2192 Net Income falls \u2192 Retained Earnings decrease \u2192 CET1 drops.\n\nThis 'Market-to-Revenue-to-Capital' pipeline is the key stress transmission. A hit to fees directly threatens capital adequacy." }
+        ], quiz: [
+          { q: "What elements comprise CET1 capital?", options: ["Subordinated debt and loan loss reserves", "Common stock, retained earnings, and AOCI", "Preferred stock and convertible bonds", "Brokered deposits and sweep accounts"], correct: 1, explanation: "CET1 is the highest quality, most loss-absorbing capital from shareholders and historical profits." },
+          { q: "A bank has $80M in CET1 and $1B in RWA. What is its CET1 ratio?", options: ["4.5%", "6%", "8%", "12.5%"], correct: 2, explanation: "$80M / $1,000M = 8%. Exceeds the 4.5% minimum plus 2.5% buffer (7% total)." },
+          { q: "How does a bank transition off-balance sheet commitments into RWA?", options: ["Ignores it until the client draws", "Applies a Credit Conversion Factor, then the risk weight", "Adds the full amount to Tier 1", "Subtracts it from HQLA"], correct: 1, explanation: "Even undrawn, the bank has a legal commitment. CCFs quantify draw probability during stress." },
+          { q: "How is Operational Risk capital calculated for a fee-heavy Trust Bank?", options: ["By counting employee errors", "Through the Business Indicator approach driven by fee/commission income", "Flat 8% of total assets", "External credit ratings"], correct: 1, explanation: "High fee income is used as a proxy for operational complexity, mandating higher capital reserves." },
+          { q: "What risk weight does a U.S. Treasury receive under Basel III?", options: ["0%", "20%", "50%", "100%"], correct: 0, explanation: "Treasuries are risk-free for credit default purposes. They don't consume capital, making them ideal HQLA too." },
+          { q: "If CET1 falls below the minimum plus the 2.5% buffer, what happens?", options: ["FDIC receivership", "CEO terminated immediately", "Strict automatic limits on dividends, buybacks, and bonuses", "Must sell all Level 2 HQLA"], correct: 2, explanation: "The buffer forces banks to retain earnings and rebuild via automatic restrictions on capital distributions." },
+          { q: "In a 'Severely Adverse' ICAAP scenario, what's the cascading effect on a Trust Bank?", options: ["Massive commercial loan defaults", "AUM deflates \u2192 Fee income drops \u2192 Net Income falls \u2192 CET1 drops", "AUM increases as investors flee to cash", "HQLA is permanently locked"], correct: 1, explanation: "The 'Market-to-Revenue-to-Capital' pipeline is the key stress transmission mechanism for Trust Banks." },
+          { q: "How do unrealized losses on AFS securities impact capital?", options: ["No impact until sold", "Flow through AOCI and directly reduce CET1, even without selling", "Increase Tier 2 capital", "Offset by the Federal Reserve"], correct: 1, explanation: "This was key in the 2023 banking crisis. Paper losses on Treasuries directly eroded regulatory capital." },
+          { q: "What is 'Model Risk' in capital stress testing?", options: ["Excel corruption risk", "Risk that models are flawed or use wrong assumptions, leading to incorrect capital ratios", "Using Python instead of R", "Models executing trades too slowly"], correct: 1, explanation: "Regulators demand independent Model Risk Management to validate that stress testing models are sound." },
+          { q: "What is the difference between Regulatory Capital and Economic Capital?", options: ["Identical terms", "Regulatory is legal minimum; Economic is the bank's internal calculation for its unique risk profile", "Regulatory is cash; Economic is real estate", "Economic is only for tax reporting"], correct: 1, explanation: "Regulatory is standardized. Economic is bespoke and sophisticated \u2014 central to ICAAP." }
+        ]
+      },
+      {
+        id: "reporting", title: "Regulatory Reporting & Controls", icon: "\u{1F4CB}", color: "#3D3D7A", lightColor: "#5252a8",
+        flashcards: [
+          { q: "Who are the main regulators for a Trust Bank?", a: "Federal Reserve (holding company), OCC (national bank charter \u2014 PRIMARY for trust banks), FDIC (deposit insurance), and state regulators.\n\nThe OCC is particularly focused on fiduciary activities." },
+          { q: "What are FFIEC Call Reports?", a: "Standardized quarterly reports filed by all FDIC-insured banks:\n\u2022 RC: Balance Sheet\n\u2022 RI: Income Statement\n\u2022 RC-R: Capital (the report card)\n\u2022 RC-T: Fiduciary Activities (unique to Trust Banks)\n\nThe FFIEC standardizes the format across agencies." },
+          { q: "What is an MRA vs. MRIA?", a: "MRA (Matter Requiring Attention): significant concern requiring corrective action on a standard timeline.\n\nMRIA (Matter Requiring Immediate Attention): CRITICAL severity requiring urgent, immediate remediation.\n\nIf an MRIA hits Call Report data integrity, the Senior Manager must implement emergency controls." },
+          { q: "Why is Data Lineage the most critical defense during an exam?", a: "Examiners don't just check math \u2014 they TRACE data. Lineage maps every data point from origin (trust ledger) through ETL to the final FFIEC schedule.\n\nIf you claim $500M in fiduciary assets, you must prove exactly which client accounts comprise that number." },
+          { q: "What is a 'top-side adjustment' and why is it a red flag?", a: "When someone manually overrides a number on a schedule right before submission because 'the source system is lagging.'\n\nThis = no dual-control, no root-cause resolution, no audit trail. Errors must be fixed in the SOURCE SYSTEM or documented via Issues Management." },
+          { q: "What is an 'Edit Check' in FFIEC reporting?", a: "Math and logic rules in FFIEC software that cross-reference schedules (e.g., Total Assets = Total Liabilities + Equity).\n\nIf it fails, the report CANNOT be submitted. Senior Managers must design internal validation that catches errors BEFORE the FFIEC software does." },
+          { q: "What is EUC (End-User Computing) Risk?", a: "Operational risk from complex, uncontrolled Excel spreadsheets for critical calculations \u2014 prone to macro errors, formula overrides, version control failures.\n\nRegulators despise complex Excel webs. Automating via Python or enterprise software mitigates EUC risk." },
+          { q: "GL vs. Trust Source System reconciliation process?", a: "If GL shows $100M but Trust Source System shows $98M:\n1) Execute formal reconciliation to identify the $2M break\n2) Document root cause (timing? missing product mapping?)\n3) Apply controlled adjustment to align with finalized GL\n\nThe Call Report must tie UNCONDITIONALLY to the finalized GL." },
+          { q: "Who signs the attestation for Call Report accuracy?", a: "The CFO and authorized directors, under penalty of perjury.\n\nBecause executives carry legal liability, they rely HEAVILY on the Senior Manager to ensure controls and data lineage are bulletproof." },
+          { q: "What is Source-to-Target Mapping?", a: "Foundational ETL documentation showing exactly which database field maps to which regulatory schedule line item, including all transformation logic.\n\nThis is the blueprint for automation. You cannot write a Python script to automate a Call Report without perfect source-to-target mapping." }
+        ], quiz: [
+          { q: "What is the fundamental difference between an MRA and MRIA?", options: ["MRIAs only apply to commercial banks", "MRA is an audit suggestion; MRIA is a legal fine", "MRA requires action on standard timeline; MRIA is critical severity requiring immediate remediation", "MRAs are from SEC; MRIAs from FDIC"], correct: 2, explanation: "Both are severe findings. An MRIA on Call Report data integrity means emergency controls are needed." },
+          { q: "Why is Data Lineage the most critical defense during an exam?", options: ["Proves the report was submitted on time", "Maps data from source through ETL to final FFIEC schedule, proving integrity", "List of employees who worked on the report", "Calculates the LCR"], correct: 1, explanation: "Examiners trace data. If you claim $500M in fiduciary assets, lineage proves exactly which accounts comprise that number." },
+          { q: "A team member manually overrides a number on RC-T before submission. What control failure?", options: ["Top-side adjustment without dual-control, root-cause resolution, or audit trail", "Breach of LCR limits", "EUC validation success", "Proper agile reporting"], correct: 0, explanation: "Manual undocumented overrides are major audit red flags. Errors must be fixed in source systems or formally documented." },
+          { q: "What is an 'Edit Check' in FFIEC reporting?", options: ["Spell-check on text fields", "Math/logic rules cross-referencing schedules \u2014 if they fail, report can't be submitted", "Background check on the CFO", "Stock price verification"], correct: 1, explanation: "Edit checks are the first line of defense. Internal validation must catch errors BEFORE FFIEC software does." },
+          { q: "What is EUC (End-User Computing) Risk?", options: ["Employees using internet for personal reasons", "Operational risk from complex uncontrolled Excel spreadsheets for critical calculations", "Cloud servers going down", "Client portals crashing"], correct: 1, explanation: "Regulators despise complex Excel webs for regulatory reporting. Automation via Python or enterprise tools mitigates EUC risk." },
+          { q: "If GL shows $100M fee income but Trust Source shows $98M, what's required?", options: ["Submit $98M", "Split at $99M", "Execute formal reconciliation, document root cause, apply controlled adjustment to align with GL", "Ignore it \u2014 below 5% materiality"], correct: 2, explanation: "The Call Report must tie unconditionally to the finalized GL. All sub-ledger breaks must be formally reconciled." },
+          { q: "Who signs the attestation for FFIEC Call Report accuracy?", options: ["Senior Manager of Reporting", "Lead IT Developer", "CFO and authorized directors, under penalty of perjury", "External auditor"], correct: 2, explanation: "Executives carry legal liability, relying heavily on the Senior Manager for bulletproof controls and data lineage." },
+          { q: "What is Source-to-Target Mapping?", options: ["Geographic branch map", "ETL documentation showing database fields to regulatory schedule line items with transformation logic", "Marketing strategy for new trusts", "Mapping competitor data"], correct: 1, explanation: "This is the automation blueprint. You can't automate a Call Report without perfect source-to-target mapping." },
+          { q: "Why is centralized MRA tracking (dashboard) preferred over email?", options: ["Looks more modern", "Ensures accountability, aging metrics, survives turnover, proves governance to examiners", "Email is too expensive", "Regulators don't accept printed emails"], correct: 1, explanation: "An automated dashboard creates institutional memory and enforces strict deadlines. Governance is everything." }
+        ]
+      },
+      {
+        id: "leadership", title: "Leadership & Process Improvement", icon: "\u{1F4C8}", color: "#8C5523", lightColor: "#b06a2c",
+        flashcards: [
+          { q: "What is the Capital Planning Committee (CPC)?", a: "A senior leadership committee overseeing capital adequacy, stress testing results, and capital distributions.\n\nAs Senior Manager, you present variance analysis, scenario modeling, and strategic recommendations. They need synthesis, not raw data \u2014 the 'why' and the 'what to do about it.'" },
+          { q: "What does 'Variance Analysis' involve?", a: "Comparing actual performance against budget. If Net Income misses by 10%:\n1) Identify root cause (e.g., yield curve shift compressing sweep margins)\n2) Quantify impact on capital/liquidity buffers\n3) Arrive with 2-3 actionable mitigations\n\nAlways: 'Answer first, details second.'" },
+          { q: "How can automation improve regulatory reporting?", a: "Manual reporting = fat-finger errors + no auditability + EUC risk.\n\nAutomation:\n\u2022 ETL pipelines from source SQL databases to report format\n\u2022 Automated data quality/variance checks\n\u2022 Python or Alteryx to reduce prep time\n\u2022 Perfect source-to-target mapping\n\u2022 Immutable audit trails\n\nShifts CPC meetings from data-checking to strategic decisions." },
+          { q: "What is a Contingency Funding Plan (CFP)?", a: "A pre-approved playbook for when EWIs signal a crisis:\n\u2022 Clear roles and responsibilities\n\u2022 Communication protocols\n\u2022 Prioritized actions to generate cash (sell HQLA tranches, halt originations, tap Fed Discount Window)" },
+          { q: "How do you resolve cross-functional disagreements on stress test assumptions?", a: "Facilitate a working group to:\n1) Review historical data\n2) Back-test assumptions against past stress events\n3) Document consensus methodology\n4) Have Model Risk team validate\n\nEmpirical data removes emotion and ensures a defensible, regulator-approved methodology." },
+          { q: "Proper response to an OCC examiner finding a control weakness?", a: "1) Acknowledge immediately\n2) Draft remediation plan with milestones and owners\n3) Track via Issues Management until closed\n4) NEVER argue or blame predecessors\n\nRegulators want a culture of compliance. Immediate, formalized remediation is the gold standard." },
+          { q: "What is 'Key Person Risk' and how to mitigate it?", a: "If only one person knows how to generate the Call Report = immense operational risk.\n\nMitigation:\n\u2022 Cross-train the team\n\u2022 Build detailed SOPs\n\u2022 Automate esoteric Excel macros into documented code\n\nLeadership = democratizing knowledge through documentation and automation." },
+          { q: "Best KPI for measuring reporting team effectiveness?", a: "Number of manual top-side adjustments required prior to submission \u2014 targeting reduction to ZERO.\n\nThis proves the team fixes root causes in source systems rather than applying band-aids to final reports. Drives the right control behavior." },
+          { q: "How to implement a new automated ETL pipeline safely?", a: "Run 'parallel cycles' \u2014 old manual process and new automated process simultaneously for a quarter.\n\nYou must prove to audit and regulators that the new system produces identical (or more accurate) results before decommissioning the legacy process. Mandatory in financial reporting transitions." },
+          { q: "When the business plans aggressive Corporate Trust growth, your immediate action?", a: "Run LCR sensitivity analysis to determine how much additional Level 1 HQLA must be purchased for projected fiduciary cash outflows.\n\nBudgets aren't just for revenue. If the business grows, the liquidity survival buffer must grow proportionally." }
+        ], quiz: [
+          { q: "When presenting a negative capital variance to the CPC, the most critical element is:", options: ["50-page appendix of GL entries", "Root-cause analysis and 2-3 actionable mitigation strategies", "Blaming IT for bad data", "Request to stop the meeting"], correct: 1, explanation: "Executives need the driver ('AUM dropped') and the lever ('pause Q4 hiring to preserve CET1'). Always bring solutions." },
+          { q: "Team spends 3 days/month copy-pasting into Call Report templates. Your approach:", options: ["Hire a temp worker", "Request weekend overtime", "Map data lineage, automate with Python/SQL, implement variance checks", "Ask regulators for an extension"], correct: 2, explanation: "Senior Manager-level improvement: identify high-risk manual process, engineer automated, scalable solution that strengthens controls." },
+          { q: "Risk and Finance disagree on stress test assumptions. Resolution:", options: ["Choose numbers that look best", "Facilitate cross-functional group to back-test against historical data and document consensus", "Ignore Risk; Finance owns budget", "Escalate to CEO without discussion"], correct: 1, explanation: "Leadership bridges silos. Back-testing removes emotion and ensures a defensible methodology." },
+          { q: "OCC examiner finds a control weakness in RC-T. Appropriate response:", options: ["Argue the process is fine", "Acknowledge, draft remediation plan with milestones/owners, track via Issues Management", "Hide the spreadsheet", "Blame previous manager"], correct: 1, explanation: "Culture of compliance. Immediate, formalized remediation is the gold standard of regulatory relationship management." },
+          { q: "How to balance compliance and business growth?", options: ["Prioritize growth; fix compliance later", "Halt all new business", "Partner with business units early to map capital/liquidity impact before product launch", "Keep departments separated"], correct: 2, explanation: "A great Finance leader helps design products that are both profitable and capital-efficient." },
+          { q: "Most important step when rolling out a new automated ETL pipeline:", options: ["Turn off old process immediately", "Run parallel cycles comparing output for a quarter before decommissioning", "Fire the manual analysts", "Change GL rules to match new system"], correct: 1, explanation: "Parallel runs are mandatory in financial reporting transitions. Must prove accuracy before decommissioning." },
+          { q: "How to handle 'Key Person Risk'?", options: ["Pay them double", "Cross-train, build SOPs, automate esoteric macros into documented code", "Fire them to force adaptation", "Only allow them to talk to regulators"], correct: 1, explanation: "Leadership democratizes knowledge through documentation and systematic automation." },
+          { q: "Which KPI drives the best control behavior?", options: ["Reports submitted early", "Lines of code written", "Manual top-side adjustments (targeting zero)", "Overtime hours worked"], correct: 2, explanation: "Tracking reduction of manual interventions proves root-cause fixes in source systems, not band-aids." },
+          { q: "Bank plans aggressive Corporate Trust growth. Your immediate liquidity action:", options: ["Do nothing until money arrives", "Run LCR sensitivity to determine additional HQLA needed for projected outflows", "Reduce capital buffer", "Stop filing FR 2052a"], correct: 1, explanation: "Business growth means the liquidity buffer must grow proportionally to stay compliant." },
+          { q: "How does an automated dashboard demonstrate 'executive presence'?", options: ["Proves typing skill", "Shifts CPC from arguing over spreadsheets to strategic decisions from a single source of truth", "Makes IT look bad", "Bypasses the CFO"], correct: 1, explanation: "Leadership creates clarity. Automation elevates meetings from data-checking to strategic decision-making." }
+        ]
+      },
+      {
+        id: "interview", title: "Mock Interview Questions", icon: "\u{1F3AF}", color: "#2C5F2D", lightColor: "#3a7d3c",
+        flashcards: [
+          { q: "BEHAVIORAL: \"Tell me about a time you improved a regulatory reporting process.\"", a: "STAR FRAMEWORK:\nSituation: At Citi, tracking reporting errors and MRAs was heavily manual \u2014 no visibility.\nTask: Centralize and automate control tracking.\nAction: Designed data pipeline. Built automated Issues Management Dashboard using Python. Automated ETL from source systems. Created Tableau dashboards for leadership.\nResult: ~60% reduction in manual tracking. Executives gained real-time single source of truth for control gaps." },
+          { q: "TECHNICAL: \"Walk me through how you'd ensure FFIEC Call Report data accuracy.\"", a: "Five-step framework:\n1) Map data lineage from source systems to final report fields\n2) Build automated reconciliation checks at each transformation\n3) Implement tolerance thresholds and exception-based reporting\n4) Create issues management workflow for breaks with root-cause tracking\n5) Automate trend analysis to flag anomalies vs. prior quarters\n\nDesign internal validation that catches errors BEFORE FFIEC edit checks do." },
+          { q: "TECHNICAL: \"Explain the LCR to a non-technical board member.\"", a: "'Imagine a market panic hits and clients demand their cash. The LCR compares the cash we expect to leave over 30 days against the high-quality assets we can sell by 5 PM today without losing value.\n\nAs long as our survival kit is bigger than the cash going out \u2014 a ratio over 100% \u2014 we survive the storm without needing a bailout.'\n\nAvoid jargon. Focus on 30-day timeline and 100% threshold." },
+          { q: "SITUATIONAL: \"Material error found in a submitted filing. Steps?\"", a: "Six steps:\n1) Immediately assess severity and scope\n2) Escalate to management and legal/compliance\n3) Determine root cause \u2014 data, process, or human error?\n4) Prepare amended filing if required\n5) Implement corrective controls to prevent recurrence\n6) Document everything for the regulator exam file\n\nData integrity is paramount. Never sit on a known error." },
+          { q: "STRATEGIC: \"How would you build the ICAAP for RJ Trust?\"", a: "Six steps:\n1) Identify ALL material risks (operational, market, reputational \u2014 trust-specific)\n2) Quantify capital needed for each under stress scenarios\n3) Aggregate and compare against actual capital\n4) Build in management buffers above regulatory minimums\n5) Document methodology and get board approval\n6) Make it a living document \u2014 update quarterly\n\nFocus on trust-specific risks, not generic credit risk models." },
+          { q: "BEHAVIORAL: \"How do you handle business unit pushback on capital charges?\"", a: "Finance as strategic PARTNER, not police:\n1) Sit down and demystify the Basel III approach\n2) Show the math \u2014 how BI multiplier weights their fee income\n3) Don't just say 'no' \u2014 discuss product structuring\n4) Can we adjust trust agreements to lower fiduciary liability, optimizing the charge?\n\nTransparency + collaborative problem-solving beats dictating rules." },
+          { q: "EXPERIENCE: \"Your liquidity reporting background?\"", a: "'At UBS Treasury, I managed liquidity profiles. A Trust Bank requires a different lens. While a commercial bank stresses loan defaults and retail deposit runs, I'd focus on fiduciary outflows \u2014 modeling scenarios where reputational hits cause institutional clients to rapidly pull managed assets.\n\nI'd adjust run-off assumptions for rate-sensitive sweep accounts and size HQLA for operational and reputational shocks, not just credit.'" },
+          { q: "SCENARIO: \"3 days before filing, GL-to-Trust ledger discrepancy. Steps?\"", a: "Four steps:\n1) HALT submission \u2014 data integrity is paramount\n2) Engage cross-functional team (IT + Finance) to trace lineage upstream and find the break node\n3) Implement documented, dual-control manual adjustment to tie to finalized GL \u2014 file accurately on time\n4) Log break into Issues Management to permanently fix ETL before next quarter\n\nNever submit bad data." },
+          { q: "BEHAVIORAL: \"How do you stay ahead of emerging regulatory risks?\"", a: "Proactive, not reactive:\n1) Regularly review OCC issuances and industry benchmarks\n2) Use the Issues Management Dashboard as a PREDICTIVE tool\n3) If I see a cluster of minor breaks in a trust product, I don't wait for audit\n4) I initiate a deep dive to fix the systemic issue\n\n'I want my team fixing the plumbing before the pipe bursts.'" },
+          { q: "\"Why Raymond James Trust specifically?\"", a: "Three reasons:\n1) The Trust Bank model is a unique intellectual challenge \u2014 solving for operational/market risk without the credit risk book\n2) This role perfectly MARRIES my UBS liquidity experience with my Citi automated controls/issues management expertise\n3) I respect Raymond James' conservative, long-term view on capital and am excited to lead the CPC reporting framework\n\nConnect the unique model to your specific skills. Show leadership enthusiasm." }
+        ], quiz: [
+          { q: "In a STAR answer, what does each letter stand for?", options: ["Strategy, Tactics, Action, Results", "Situation, Task, Action, Result", "Summary, Timeline, Analysis, Review", "Scope, Target, Approach, Resolution"], correct: 1, explanation: "Situation (context), Task (responsibility), Action (what YOU did), Result (quantified). Always quantify." },
+          { q: "When asked about a weakness, the strongest approach is:", options: ["Say you have no weaknesses", "Pick a genuine area you've actively improved, with evidence", "Turn a strength into a fake weakness", "Deflect to a team weakness"], correct: 1, explanation: "Show self-awareness and growth: 'I struggled with X, took Y approach, now Z is the result.'" },
+          { q: "When explaining LCR to a board member, best approach:", options: ["Maximum technical jargon", "Use 'survival kit' analogy, avoid jargon, focus on 30-day and 100% threshold", "Tell them not to worry", "Provide full Basel III regulatory text"], correct: 1, explanation: "Leadership = translating complexity into clarity. The survival kit analogy makes LCR intuitive." },
+          { q: "When presenting variances to senior committees, your approach should be:", options: ["Read every spreadsheet number", "'Answer first, details second' \u2014 root cause + 2-3 actionable mitigations", "Wait for questions before sharing", "Email the deck and cancel the meeting"], correct: 1, explanation: "Executives need synthesis. Identify root causes and always bring solutions for immediate decisions." }
+        ]
+      },
+      {
+        id: "glossary", title: "Acronyms & Glossary", icon: "📖", color: "#002949", lightColor: "#00407a",
+        flashcards: [
+          { q: "AUM", a: "Assets Under Management - The total market value of the investments that a person or entity manages on behalf of clients." },
+          { q: "RWA", a: "Risk-Weighted Assets - A bank's assets or off-balance-sheet exposures, weighted according to risk." },
+          { q: "CET1", a: "Common Equity Tier 1 - The highest quality of regulatory capital, as it absorbs losses immediately when they occur." },
+          { q: "AT1", a: "Additional Tier 1 - Capital composed of instruments that are not common equity but provide some loss absorption." },
+          { q: "LCR", a: "Liquidity Coverage Ratio - Requirement whereby banks must hold an amount of high-quality liquid assets sufficient to fund cash outflows for 30 days." },
+          { q: "NSFR", a: "Net Stable Funding Ratio - Requires banks to maintain a stable funding profile in relation to their off-balance-sheet assets and activities over a one-year horizon." },
+          { q: "HQLA", a: "High-Quality Liquid Assets - Assets that can be easily and immediately converted into cash at little or no loss of value." },
+          { q: "GSE", a: "Government-Sponsored Enterprise - A financial services corporation created by the US Congress." },
+          { q: "MBS", a: "Mortgage-Backed Securities - Bonds secured by home and other real estate loans." },
+          { q: "SOFR", a: "Secured Overnight Financing Rate - A broad measure of the cost of borrowing cash overnight collateralized by Treasury securities." },
+          { q: "OCC", a: "Office of the Comptroller of the Currency - Emphasizes fiduciary controls; primary examiner for national banks." },
+          { q: "FDIC", a: "Federal Deposit Insurance Corporation - Provides deposit insurance to depositors in US depository institutions." },
+          { q: "FFIEC", a: "Federal Financial Institutions Examination Council - Standardizes reporting (like Call Reports) and principles for federal examination." },
+          { q: "SEC / CFTC / FINRA", a: "Securities and Exchange Commission / Commodity Futures Trading Commission / Financial Industry Regulatory Authority - Various US financial regulators." },
+          { q: "ICAAP", a: "Internal Capital Adequacy Assessment Process - A holistic internal review ensuring a bank holds sufficient capital for all material risks." },
+          { q: "AOCI", a: "Accumulated Other Comprehensive Income - Includes unrealized gains and losses on certain investments." },
+          { q: "CCF", a: "Credit Conversion Factor - Used to convert an off-balance-sheet exposure to an on-balance-sheet equivalent." },
+          { q: "BI", a: "Business Indicator - An approach for operational risk capital calculation." },
+          { q: "MRM", a: "Model Risk Management - The process of validating models to ensure they are fundamentally sound." },
+          { q: "CFP", a: "Contingency Funding Plan - A pre-approved playbook for when a crisis hits." },
+          { q: "EWI", a: "Early Warning Indicator - Metrics monitored daily/weekly to spot a crisis before it hits." },
+          { q: "LST", a: "Liquidity Stress Test - Simulating severe shocks to evaluate the bank's survival horizon." },
+          { q: "MRA / MRIA", a: "Matter Requiring Attention / Matter Requiring Immediate Attention - Regulatory findings denoting significant concerns requiring corrective action." },
+          { q: "ETL", a: "Extract, Transform, Load - The pipeline process of migrating data from source to target." },
+          { q: "EUC", a: "End-User Computing - Often unchecked Excel spreadsheets used for critical calculations, posing operational risk." },
+          { q: "GL", a: "General Ledger - The master record of a company's financial transactions." },
+          { q: "CPC", a: "Capital Planning Committee - A senior leadership committee overseeing capital adequacy and distributions." },
+          { q: "KPI", a: "Key Performance Indicator - A quantifiable measure of performance over time." },
+          { q: "NIM", a: "Net Interest Margin - A measure of the difference between interest income generated and the amount of interest paid out." },
+          { q: "AFS", a: "Available-For-Sale - Accounting designation for securities that are not held-to-maturity nor strictly for trading." },
+          { q: "SOPs", a: "Standard Operating Procedures - Step-by-step instructions compiled by an organization to help workers carry out complex routine operations." }
+        ], quiz: [
+          { q: "What does LCR stand for?", options: ["Leverage Core Ratio", "Liquidity Coverage Ratio", "Lending Capital Requirement", "Liquid Cash Reserves"], correct: 1, explanation: "LCR stands for Liquidity Coverage Ratio, measuring a bank's 30-day liquidity survival against catastrophic outflows." },
+          { q: "What does CET1 stand for?", options: ["Core Equity Trust 1", "Common Equity Tier 1", "Capital Equivalency Total 1", "Corporate Earnings Tier 1"], correct: 1, explanation: "CET1 stands for Common Equity Tier 1, the highest quality regulatory capital." },
+          { q: "Which regulatory body does OCC stand for?", options: ["Office of Corporate Compliance", "Organization of Capital Controllers", "Office of the Comptroller of the Currency", "Oversight Committee for Credit"], correct: 2, explanation: "OCC is the Office of the Comptroller of the Currency, the primary regulator for national banks." },
+          { q: "What does MRIA stand for in the context of regulatory findings?", options: ["Management Reporting Internal Audit", "Matter Requiring Immediate Attention", "Model Risk Inquiry Assessment", "Metric Reconciliation and Integration Action"], correct: 1, explanation: "An MRIA (Matter Requiring Immediate Attention) is a critical finding that demands urgent remediation." },
+          { q: "What does EUC refer to?", options: ["Enterprise Uniform Code", "Executive Underwriting Committee", "End-User Computing", "Extraordinary Unforeseen Circumstances"], correct: 2, explanation: "End-User Computing (EUC) refers to tools like complex spreadsheets that introduce operational risk." }
+        ]
+      }
+    ];
+
+    const SCENARIOS = [
+      { title: "Liquidity Crisis Scenario", scenario: "It's Friday afternoon. A large trust client (8% of total AUM) demands full liquidation of their $200M trust account by Tuesday. Your HQLA position is $180M, and projected 30-day net outflows are $150M. What do you do?", keyPoints: ["Assess immediate LCR impact: $180M HQLA vs. $150M + $200M potential outflows", "Escalate to Treasury and senior management immediately", "Review HQLA composition \u2014 can you liquidate Level 2 assets quickly? What haircuts apply?", "Activate Contingency Funding Plan (CFP) \u2014 who does what?", "Consider if the trust agreement allows phased distribution", "Prepare updated regulatory notifications if LCR breaches", "Document everything for the examination file"] },
+      { title: "Regulatory Exam Prep", scenario: "The OCC has announced a targeted examination of RJ Trust's capital adequacy and liquidity framework, starting in 4 weeks. You're leading preparation. What's your action plan?", keyPoints: ["Assemble cross-functional exam team (Risk, Finance, Legal, Ops)", "Review and update ICAAP documentation \u2014 ensure stress scenarios are current", "Validate all FFIEC Call Report data \u2014 reconcile RC-R and RC-T", "Compile MRA/MRIA tracking \u2014 show status, remediation evidence, aging metrics", "Prepare capital and liquidity trend analysis for examiner briefing", "Test data lineage end-to-end \u2014 trace every number to its source", "Pre-brief senior management on potential focus areas"] },
+      { title: "Capital Ratio Deterioration", scenario: "Quarterly analysis shows CET1 dropped from 9.2% to 7.3% \u2014 approaching the conservation buffer. The driver is a spike in RWA from trust-related operational risk charges. How do you respond?", keyPoints: ["Quantify the RWA increase and validate the operational risk charge via Business Indicator approach", "Determine if the RWA spike is permanent or one-time", "Model forward projections \u2014 will we breach the 7% buffer next quarter?", "Present options: retain more earnings, reduce RWA, raise capital", "Update ICAAP stress scenarios for the new risk profile", "Prepare board-level communication on capital trajectory", "Proactively engage regulators if a buffer breach is likely"] },
+      { title: "CPC Variance Presentation", scenario: "You're presenting Q3 results to the Capital Planning Committee. Net Income is 15% below budget due to an equity market drop reducing AUM-based fee revenue. The CFO asks: 'Does this threaten our capital adequacy, and what should we do?'", keyPoints: ["Acknowledge: Market decline reduced AUM, hitting fee income via the Market-to-Revenue-to-Capital pipeline", "Assess whether reduced retained earnings push CET1 below internal buffer", "Reference ICAAP: this was likely modeled in the 'Severely Adverse' stress test", "Mitigation 1: Adjust Q4 budget to reduce discretionary spending", "Mitigation 2: Review dividend payout policy to conserve capital", "Mitigation 3: Reassess HQLA portfolio to ensure liquidity buffers remain intact"] }
+    ];
+
+    const DAY_IN_LIFE = [
+      { title: "Data Gathering & Automated Controls", cadence: "Daily / Weekly", icon: "\u2699\uFE0F", summary: "Engineer the flow of truth from trust accounting systems into finance.", detail: "You oversee the ETL (Extract, Transform, Load) processes that pull data into the finance department. If the General Ledger says there is $100M in fee income, but the source system says $98M, your automated reconciliation tools must catch this immediately.", strategy: "You will rely heavily on building automated workflows\u2014like a Python-driven Issues Management Dashboard\u2014to track these reconciliation breaks. This ensures perfect \u2018Data Lineage\u2019 so that when regulators ask where a number came from, you can trace it back to the exact trust account without manual spreadsheet hunting." },
+      { title: "Stress Testing & Liquidity Monitoring", cadence: "Weekly / Monthly", icon: "\uD83D\uDCCA", summary: "Constantly prove the bank can survive a crisis.", detail: "You run the Liquidity Coverage Ratio (LCR) models. This means looking at the bank\u2019s High-Quality Liquid Assets (HQLA)\u2014like U.S. Treasuries\u2014and applying \u2018haircuts\u2019 to see what they would actually be worth in a fire sale. Then, you apply \u2018run-off rates\u2019 to your deposits, assuming institutional trust clients panic and pull 40% of their cash.", strategy: "If the model shows the LCR dropping dangerously close to 100%, you act. You might advise the Treasury desk to sell some corporate bonds and buy more Level 1 Treasuries to strengthen the emergency buffer." },
+      { title: "Regulatory Reporting", cadence: "Quarterly", icon: "\uD83D\uDCCB", summary: "Lock verified data into FFIEC Call Reports for regulator submission.", detail: "For Raymond James Trust, the two most critical schedules are RC-R (Regulatory Capital), where you prove your CET1 ratio meets the legal minimums, and RC-T (Fiduciary and Related Services), where you detail the exact size and nature of the wealth the bank manages.", strategy: "You manage the final edit checks. If there is a reporting error, you do not just make a manual \u2018top-side\u2019 adjustment. You log the error, enforce a dual-control fix, and update the source-to-target mapping logic so the error never happens again." },
+      { title: "Strategic Leadership & the CPC", cadence: "Monthly / Quarterly", icon: "\uD83C\uDFAF", summary: "Bridge raw data and executive strategy at the Capital Planning Committee.", detail: "You present to the Capital Planning Committee (CPC). You perform \u2018Variance Analysis,\u2019 comparing the actual quarterly revenue against the forecasted budget.", strategy: "If Net Income drops because the stock market crashed (reducing your AUM-based fee income), you don\u2019t just report the loss. You explain to the CFO how this lower retained earnings figure impacts the ICAAP (Internal Capital Adequacy Assessment Process) and whether the bank needs to restrict dividend payouts to protect its capital shock absorbers." }
+    ];
+
+    const TEXTBOOK = [
+      { title: "The Trust Bank Business Model & Risk Profile", chapter: 1, sections: [
+        { heading: "Core Model", content: "Unlike commercial banks that take deposits and lend them out as mortgages or business loans, a Trust Bank acts as a fiduciary. It holds, manages, and invests assets on behalf of wealthy individuals, estates, and corporations." },
+        { heading: "Revenue", content: "Primary Revenue: Fee-based income tied to Assets Under Management (AUM)." },
+        { heading: "Risk Profile", content: "Credit Risk: Exceptionally low \u2014 the bank does not have a large loan portfolio.\nMarket Risk: High indirect exposure \u2014 if global equity markets crash, AUM drops, directly compressing fee revenue.\nOperational Risk: The primary existential threat \u2014 includes errors in trade execution, breaches of fiduciary duty, cyber events, and resulting litigation." }
+      ]},
+      { title: "Liquidity Risk Management", chapter: 2, sections: [
+        { heading: "LCR Formula", content: "LCR = HQLA / Total Net Cash Outflows over 30 days\nRegulatory requirement: \u2265 100%" },
+        { heading: "HQLA Tiers", content: "Level 1 (0% Haircut): Central bank reserves, U.S. Treasuries\nLevel 2A (15% Haircut): Agency MBS, highly rated sovereign debt\nLevel 2B (50% Haircut): Investment-grade corporate bonds, blue-chip equities\nConstraint: Level 2 assets cannot exceed 40% of total HQLA buffer." },
+        { heading: "Net Cash Outflows", content: "Calculated by applying \u2018run-off rates\u2019 to liabilities.\nRetail deposits: 5-10% run-off rate\nWholesale/fiduciary brokered deposits: 40-100% run-off rate\nInflows are strictly capped at 75% of outflows to prevent over-reliance on incoming funds." },
+        { heading: "Contingency Funding Plan (CFP)", content: "A tactical, board-approved playbook activated when Early Warning Indicators (EWIs) signal a liquidity squeeze. Outlines prioritized actions: liquidating specific HQLA tranches, accessing the Federal Reserve Discount Window." }
+      ]},
+      { title: "Regulatory Capital Adequacy", chapter: 3, sections: [
+        { heading: "Risk-Weighted Assets (RWA)", content: "Assets multiplied by regulatory risk weight:\nCash & Treasuries = 0% (no capital required)\nCommercial loans = 100%\nTrust Banks: low Credit RWA, but high Operational Risk RWA under the standardized Business Indicator approach due to massive fee income." },
+        { heading: "CET1 Ratio", content: "CET1 Ratio = CET1 Capital (Common Stock + Retained Earnings + AOCI) / Total Risk-Weighted Assets\n\nMinimums: Regulatory floor is 4.5% + 2.5% Capital Conservation Buffer = 7.0% effective minimum.\nBelow 7.0%: regulators automatically restrict dividend payouts and executive bonuses." },
+        { heading: "ICAAP", content: "Internal Capital Adequacy Assessment Process: A comprehensive internal simulation where the bank models severe stress scenarios (e.g., massive stock market crash combined with a major fiduciary lawsuit) to ensure internal capital targets exceed bare regulatory minimums." }
+      ]},
+      { title: "Regulatory Reporting & Controls", chapter: 4, sections: [
+        { heading: "FFIEC Call Reports", content: "The Federal Financial Institutions Examination Council standardizes the quarterly Call Reports banks must file.\n\nKey Schedules for Trust Banks:\n\u2022 Schedule RC-R: Detailed calculation of RWA and Tier 1/Tier 2 capital\n\u2022 Schedule RC-T: Breakdown of managed vs. non-managed trust assets, corporate trusts, and gross fiduciary fee income" },
+        { heading: "Data Lineage & Governance", content: "Regulators demand perfect traceability. Source-to-Target Mapping is the blueprint detailing how a data point moves from a trust accounting ledger, through ETL pipelines, to the Call Report." },
+        { heading: "Issues Management", content: "When data reconciliations fail, banks must not rely on manual, undocumented \u2018top-side\u2019 spreadsheet adjustments (EUC Risk). Best practice: automated scripts to flag breaks, routing them into an Issues Management Dashboard for root-cause analysis, dual-control remediation, and MRA tracking." }
+      ]}
+    ];
+
+    // ===== THEMES =====
+    const THEMES = {
+      dark: { bg: "linear-gradient(165deg,#001f38 0%,#002949 50%,#000B1A 100%)", text: "#f0f4f8", textSec: "#a8bccc", textMuted: "#7a95ab", textDim: "#4a6985", textWarm: "#dbe8f4", heading: "#ffffff", accent: "#d4af37", accentLt: "#b6932b", accentBg: "rgba(212,175,55,0.08)", accentBdr: "rgba(212,175,55,0.2)", accentTxt: "#eaddaa", cardBg: "rgba(255,255,255,0.04)", cardBdr: "rgba(255,255,255,0.1)", cardHov: "rgba(255,255,255,0.08)", inputBdr: "rgba(255,255,255,0.15)", okBg: "rgba(44,95,45,0.3)", okBdr: "#2C5F2D", okTxt: "#8fdf8f", badBg: "rgba(139,44,44,0.3)", badBdr: "#8b2c2c", badTxt: "#df8f8f", timerWarn: "#df6f6f", progTrack: "rgba(255,255,255,0.1)", tagBg: "rgba(255,255,255,0.08)", tagBdr: "rgba(255,255,255,0.15)", tagTxt: "#a8bccc", secBg: "rgba(255,255,255,0.03)", secBdr: "rgba(255,255,255,0.08)", hlBg: "rgba(212,175,55,0.05)", hlBdr: "rgba(212,175,55,0.15)", grad: "linear-gradient(135deg,#eaddaa,#ffffff,#d4af37)" },
+      light: { bg: "linear-gradient(165deg,#f4f7f9 0%,#eef2f5 50%,#e1e7ec 100%)", text: "#001b30", textSec: "#2A4B6B", textMuted: "#5C7C99", textDim: "#87A5C2", textWarm: "#001F38", heading: "#001B30", accent: "#002949", accentLt: "#2A4B6B", accentBg: "rgba(0,41,73,0.06)", accentBdr: "rgba(0,41,73,0.15)", accentTxt: "#002949", cardBg: "rgba(255,255,255,0.8)", cardBdr: "rgba(0,41,73,0.1)", cardHov: "rgba(255,255,255,1)", inputBdr: "rgba(0,41,73,0.25)", okBg: "rgba(44,120,45,0.12)", okBdr: "#2C7A2D", okTxt: "#1a6a1a", badBg: "rgba(180,44,44,0.1)", badBdr: "#b42c2c", badTxt: "#a02020", timerWarn: "#c04040", progTrack: "rgba(0,41,73,0.08)", tagBg: "rgba(0,41,73,0.06)", tagBdr: "rgba(0,41,73,0.15)", tagTxt: "#2A4B6B", secBg: "rgba(255,255,255,0.6)", secBdr: "rgba(0,41,73,0.1)", hlBg: "rgba(0,41,73,0.04)", hlBdr: "rgba(0,41,73,0.15)", grad: "linear-gradient(135deg,#002949,#2A4B6B,#002949)" }
+    };
+
+    // ===== STATE =====
+    let state = { mode: "home", theme: "dark", mod: null, cardIdx: 0, showAns: false, quiz: { qs: [], cur: 0, sel: null, show: false, score: 0, done: false }, scIdx: 0, revealed: [], scores: {}, timerOn: false, timerSec: 120, jobTab: "overview", dayExpanded: [], tbChapter: 0, tbExpanded: [] };
+    let timerInterval = null;
+
+    function t() { return THEMES[state.theme] }
+    function isDark() { return state.theme === "dark" }
+    function mc(mod) { return isDark() ? mod.color : (mod.lightColor || mod.color) }
+    function shuffle(a) { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[b[i], b[j]] = [b[j], b[i]] } return b }
+    function fmt(s) { return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` }
+    function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/\n/g, "<br>") }
+
+    function startTimer() { clearInterval(timerInterval); if (state.timerOn && state.timerSec > 0) { timerInterval = setInterval(() => { state.timerSec--; if (state.timerSec <= 0) { state.timerOn = false; clearInterval(timerInterval) } render() }, 1000) } }
+    function toggleTimer() { state.timerOn = !state.timerOn; if (state.timerOn) startTimer(); else clearInterval(timerInterval); render() }
+
+    function setMode(m) { state.mode = m; clearInterval(timerInterval); state.timerOn = false; render() }
+    function toggleTheme() { state.theme = isDark() ? "light" : "dark"; render() }
+
+    function startFlashcards(mod) { state.mod = mod; state.cardIdx = 0; state.showAns = false; setMode("flashcards") }
+    function startQuiz(mod) { state.mod = mod; state.quiz = { qs: shuffle(mod.quiz), cur: 0, sel: null, show: false, score: 0, done: false }; setMode("quiz") }
+    function startScenario(i) { state.scIdx = i; state.revealed = []; state.timerSec = 120; state.timerOn = false; setMode("scenario") }
+
+    function quizAnswer(i) { if (state.quiz.show) return; const correct = state.quiz.qs[state.quiz.cur].correct === i; state.quiz.sel = i; state.quiz.show = true; state.quiz.score += correct ? 1 : 0; render() }
+    function nextQ() { if (state.quiz.cur + 1 >= state.quiz.qs.length) { const pct = Math.round(state.quiz.score / state.quiz.qs.length * 100); state.scores[state.mod.id] = Math.max(state.scores[state.mod.id] || 0, pct); state.quiz.done = true } else { state.quiz.cur++; state.quiz.sel = null; state.quiz.show = false } render() }
+
+    // ===== RENDER =====
+    function render() {
+      const th = t();
+      document.body.style.background = th.bg; document.body.style.color = th.text;
+      const app = document.getElementById("app");
+
+      const toggle = `<button id="themeToggle" onclick="toggleTheme()" style="background:${isDark() ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)"};border-color:${th.cardBdr};color:${th.textWarm}">${isDark() ? "☀️ Light" : "🌙 Dark"}</button>`;
+      const back = `<button class="sans" onclick="setMode('home')" style="background:none;border:none;color:${th.accentLt};font-size:13px;padding:0;margin-bottom:24px;display:block">\u2190 Back to Dashboard</button>`;
+
+      if (state.mode === "home") { app.innerHTML = toggle + renderHome(th) }
+      else if (state.mode === "jobposting") { app.innerHTML = toggle + `<div class="container narrow">${back}${renderJob(th)}</div>` }
+      else if (state.mode === "flashcards") { app.innerHTML = toggle + `<div class="container narrow">${back}${renderFlashcards(th)}</div>` }
+      else if (state.mode === "quiz") { app.innerHTML = toggle + `<div class="container narrow">${back}${renderQuiz(th)}</div>` }
+      else if (state.mode === "scenario") { app.innerHTML = toggle + `<div class="container narrow">${back}${renderScenario(th)}</div>` }
+      else if (state.mode === "dayinlife") { app.innerHTML = toggle + `<div class="container narrow">${back}${renderDayInLife(th)}</div>` }
+      else if (state.mode === "textbook") { app.innerHTML = toggle + `<div class="container narrow">${back}${renderTextbook(th)}</div>` }
+    }
+
+    function renderHome(th) {
+      const modCards = MODULES.map((m, i) => {
+        const c = mc(m); const sc = state.scores[m.id];
+        const ring = sc !== undefined ? `<div style="position:relative;display:flex;align-items:center;justify-content:center"><svg width="48" height="48" style="transform:rotate(-90deg)"><circle cx="24" cy="24" r="20" fill="none" stroke="#e2e2e2" stroke-width="4"/><circle cx="24" cy="24" r="20" fill="none" stroke="${c}" stroke-width="4" stroke-dasharray="${2 * Math.PI * 20}" stroke-dashoffset="${2 * Math.PI * 20 - (sc / 100) * 2 * Math.PI * 20}" stroke-linecap="round" style="transition:stroke-dashoffset 0.6s"/></svg><span class="sans" style="position:absolute;font-size:11px;font-weight:700;color:${c}">${sc}%</span></div>` : "";
+        return `<div class="card" style="background:${th.cardBg};border-color:${th.cardBdr}"><div class="card-accent" style="background:${c}"></div><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px"><div><span style="font-size:28px">${m.icon}</span><h3 class="sans" style="font-size:16px;font-weight:700;margin:8px 0 4px;color:${th.heading}">${m.title}</h3><span class="sans" style="font-size:12px;color:${th.textMuted}">${m.flashcards.length} cards \u00b7 ${m.quiz.length} questions</span></div>${ring}</div><div style="display:flex;gap:8px"><button class="sans" onclick="startFlashcards(MODULES[${i}])" style="flex:1;padding:10px 0;background:${th.cardHov};border:1px solid ${th.inputBdr};border-radius:8px;color:${th.textWarm};font-size:13px;font-weight:600">\u{1F4D6} Study</button><button class="sans" onclick="startQuiz(MODULES[${i}])" style="flex:1;padding:10px 0;background:${c};border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:600">\u270F\uFE0F Quiz</button></div></div>`
+      }).join("");
+
+      const scenarios = SCENARIOS.map((s, i) => `<button class="sans" onclick="startScenario(${i})" style="display:flex;align-items:center;gap:16px;width:100%;padding:16px 20px;background:${th.cardBg};border:1px solid ${th.cardBdr};border-radius:10px;color:${th.textWarm};font-size:15px;font-weight:600;text-align:left"><span style="font-size:24px">\u26A1</span><div><div>${s.title}</div><div style="font-size:12px;font-weight:400;color:${th.textMuted};margin-top:2px">${s.keyPoints.length} key points \u00b7 2 min timer</div></div></button>`).join("");
+
+      const tested = Object.keys(state.scores).length;
+      const avg = Object.values(state.scores).length ? Math.round(Object.values(state.scores).reduce((a, b) => a + b, 0) / Object.values(state.scores).length) : 0;
+
+      return `<div class="container"><div class="center" style="margin-bottom:48px"><div class="sans" style="font-size:11px;letter-spacing:4px;text-transform:uppercase;color:${th.accentLt};margin-bottom:12px">Training & Onboarding Guide</div><h1 style="font-size:clamp(28px,5vw,44px);font-weight:900;line-height:1.15;background:${th.grad};-webkit-background-clip:text;-webkit-text-fill-color:transparent">Raymond James Trust</h1><div class="sans" style="font-size:15px;color:${th.textSec};margin-top:8px">Senior Manager, Regulatory Capital & Liquidity</div><div style="width:60px;height:2px;background:linear-gradient(90deg,transparent,${th.accent},transparent);margin:20px auto"></div></div>
+<button class="sans" onclick="state.jobTab='overview';setMode('jobposting')" style="width:100%;padding:18px 24px;margin-bottom:12px;background:${th.hlBg};border:1px solid ${th.hlBdr};border-radius:12px;display:flex;align-items:center;gap:16px"><span style="font-size:28px">\u{1F4C4}</span><div style="text-align:left;flex:1"><div style="font-size:15px;font-weight:700;color:${th.heading}">Role Profile & Expectations</div><div style="font-size:12px;color:${th.textMuted};margin-top:2px">Full role description, duties, qualifications & Raymond James values</div></div><span style="color:${th.accent};font-size:18px">\u2192</span></button>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px">
+<button class="sans" onclick="state.dayExpanded=[];setMode('dayinlife')" style="padding:18px 20px;background:${th.cardBg};border:1px solid ${th.cardBdr};border-radius:12px;display:flex;align-items:center;gap:14px;text-align:left"><span style="font-size:28px">\u{1F554}</span><div><div style="font-size:14px;font-weight:700;color:${th.heading}">Day in the Life</div><div style="font-size:11px;color:${th.textMuted};margin-top:2px">Daily, weekly & quarterly workflow walkthrough</div></div></button>
+<button class="sans" onclick="state.tbChapter=0;state.tbExpanded=[];setMode('textbook')" style="padding:18px 20px;background:${th.cardBg};border:1px solid ${th.cardBdr};border-radius:12px;display:flex;align-items:center;gap:14px;text-align:left"><span style="font-size:28px">\u{1F4D6}</span><div><div style="font-size:14px;font-weight:700;color:${th.heading}">Study Guide</div><div style="font-size:11px;color:${th.textMuted};margin-top:2px">4-chapter reference on capital & liquidity fundamentals</div></div></button>
+</div>
+<div class="module-grid">${modCards}</div>
+<div style="margin-bottom:32px"><h2 style="font-size:20px;font-weight:700;margin-bottom:16px;color:${th.accent}">\u{1F525} Pressure Scenarios</h2><p class="sans" style="font-size:13px;color:${th.textMuted};margin-bottom:16px">Timed challenges simulating real interview case questions.</p><div style="display:grid;gap:12px">${scenarios}</div></div>
+<div class="sans center" style="padding:20px;background:${th.accentBg};border-radius:10px;border:1px solid ${th.accentBdr}"><div style="font-size:12px;color:${th.accentLt};letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Your Progress</div><div style="display:flex;justify-content:center;gap:32px"><div><div style="font-size:28px;font-weight:700;color:${th.accent}">${tested}/${MODULES.length}</div><div style="font-size:12px;color:${th.textMuted}">Modules Tested</div></div><div><div style="font-size:28px;font-weight:700;color:${th.accent}">${avg}%</div><div style="font-size:12px;color:${th.textMuted}">Avg Score</div></div></div></div></div>`
+    }
+
+    function renderJob(th) {
+      const jp = JOB_POSTING; const tab = state.jobTab;
+      const tabs = ["overview", "duties", "qualifications", "values"].map(id => `<button class="tab sans" onclick="state.jobTab='${id}';render()" style="background:${tab === id ? th.accentBg : "transparent"};border-bottom-color:${tab === id ? th.accent : "transparent"};color:${tab === id ? th.accent : th.textMuted}">${id.charAt(0).toUpperCase() + id.slice(1)}</button>`).join("");
+
+      let content = "";
+      if (tab === "overview") {
+        content = `<div class="sans" style="background:${th.hlBg};border:1px solid ${th.hlBdr};border-radius:12px;padding:24px;margin-bottom:24px;font-size:15px;line-height:1.8;color:${th.textWarm}">${jp.summary}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">${[{ l: "Education", v: jp.education, i: "\u{1F393}" }, { l: "Experience", v: jp.experience, i: "\u{1F4CA}" }, { l: "Certifications", v: jp.certs, i: "\u{1F4DC}" }, { l: "Travel", v: jp.travel, i: "\u2708\uFE0F" }].map(x => `<div style="background:${th.secBg};border:1px solid ${th.secBdr};border-radius:10px;padding:18px"><div class="sans" style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${th.textMuted};margin-bottom:8px">${x.i} ${x.l}</div><div class="sans" style="font-size:14px;line-height:1.6;color:${th.textWarm}">${x.v}</div></div>`).join("")}</div>`
+      }
+      else if (tab === "duties") {
+        content = jp.duties.map((d, i) => `<div class="sans" style="display:flex;gap:14px;padding:16px 18px;background:${th.secBg};border:1px solid ${th.secBdr};border-radius:10px;font-size:14px;line-height:1.7;color:${th.textWarm};margin-bottom:10px"><span style="color:${th.accent};font-weight:700;flex-shrink:0;font-size:13px">${String(i + 1).padStart(2, "0")}</span>${d}</div>`).join("")
+      }
+      else if (tab === "qualifications") {
+        content = [{ t: "Knowledge Required", items: jp.knowledge, i: "\u{1F9E0}" }, { t: "Skills Required", items: jp.skills, i: "\u2699\uFE0F" }, { t: "Abilities Required", items: jp.abilities, i: "\u{1F4A1}" }].map(sec => `<div style="margin-bottom:28px"><h3 class="sans" style="font-size:15px;font-weight:700;color:${th.accent};margin-bottom:12px">${sec.i} ${sec.t}</h3>${sec.items.map(item => `<div class="sans" style="padding:12px 16px;background:${th.secBg};border:1px solid ${th.secBdr};border-radius:8px;font-size:14px;line-height:1.6;color:${th.textWarm};margin-bottom:8px">${item}</div>`).join("")}</div>`).join("")
+      }
+      else if (tab === "values") {
+        content = `<div class="sans" style="font-size:15px;line-height:1.8;color:${th.textWarm};margin-bottom:24px">At Raymond James, associates use five guiding behaviors to deliver on <strong style="color:${th.accent}">client-first, integrity, independence</strong> and a <strong style="color:${th.accent}">conservative, long-term view</strong>.</div>${jp.values.map(v => { const [b, ...r] = v.split(" - "); return `<div class="sans" style="padding:18px 20px;background:${th.hlBg};border:1px solid ${th.hlBdr};border-radius:10px;margin-bottom:12px"><span style="font-weight:700;color:${th.accent};font-size:15px">${b}</span>${r.length ? `<span style="color:${th.textWarm};font-size:14px"> \u2014 ${r.join(" - ")}</span>` : ""}</div>` }).join("")}<div class="sans" style="margin-top:24px;padding:20px;background:${th.secBg};border:1px solid ${th.secBdr};border-radius:10px"><div style="font-size:13px;font-weight:700;color:${th.accent};margin-bottom:8px">\u{1F4A1} Interview Tip</div><div style="font-size:14px;line-height:1.7;color:${th.textWarm}">Weave these five behaviors into your answers. Citi dashboard = "Improve" + "Deliver." UBS cross-functional work = "Collaborate." Show you already operate this way.</div></div>`
+      }
+
+      const tags = [`\u{1F4CD} ${jp.location}`, `\u23F0 ${jp.type}`, `\u{1F3E2} ${jp.workstyle}`, `\u2708\uFE0F ${jp.travel}`, `\u{1F4CB} ${jp.requisition}`].map(tag => `<span class="tag" style="background:${th.tagBg};border-color:${th.tagBdr};color:${th.tagTxt}">${tag}</span>`).join(" ");
+
+      return `<div style="margin-bottom:32px"><div class="sans" style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${th.accentLt};margin-bottom:8px">Job Posting Reference</div><h1 style="font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.2;color:${th.heading}">${jp.title}</h1><div class="sans" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">${tags}</div><div class="sans" style="margin-top:12px;font-size:13px;color:${th.accent};font-weight:600">\u2713 Applied on ${jp.applied}</div></div><div class="tabs" style="border-bottom-color:${th.cardBdr}">${tabs}</div>${content}`
+    }
+
+    function renderFlashcards(th) {
+      const m = state.mod, c = mc(m), card = m.flashcards[state.cardIdx], pct = ((state.cardIdx + 1) / m.flashcards.length * 100);
+      const isLast = state.cardIdx === m.flashcards.length - 1, isFirst = state.cardIdx === 0;
+      return `<div style="display:flex;align-items:center;gap:12px;margin-bottom:32px"><span style="font-size:28px">${m.icon}</span><div><h2 style="margin:0;font-size:22px;font-weight:700;color:${th.heading}">${m.title}</h2><span class="sans" style="font-size:13px;color:${th.textMuted}">Card ${state.cardIdx + 1} of ${m.flashcards.length}</span></div></div>
+<div class="progress-track" style="background:${th.progTrack}"><div class="progress-fill" style="width:${pct}%;background:${c}"></div></div>
+<div class="flashcard" onclick="state.showAns=!state.showAns;render()" style="background:${th.cardBg};border-color:${state.showAns ? c : th.cardBdr}"><div class="sans" style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${state.showAns ? c : th.textMuted};margin-bottom:16px">${state.showAns ? "Answer" : "Question"} \u2014 tap to flip</div><div class="sans" style="font-size:17px;line-height:1.7;color:${th.text}">${esc(state.showAns ? card.a : card.q)}</div></div>
+<div style="display:flex;gap:12px;margin-top:24px"><button class="sans" onclick="state.cardIdx=Math.max(0,state.cardIdx-1);state.showAns=false;render()" style="flex:1;padding:14px;background:${th.cardHov};border:1px solid ${th.inputBdr};border-radius:10px;color:${isFirst ? th.textDim : th.textWarm};font-size:14px;font-weight:600">\u2190 Previous</button><button class="sans" onclick="state.cardIdx=Math.min(${m.flashcards.length - 1},state.cardIdx+1);state.showAns=false;render()" style="flex:1;padding:14px;background:${c};border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:600;opacity:${isLast ? 0.4 : 1}">Next \u2192</button></div>`
+    }
+
+    function renderQuiz(th) {
+      const m = state.mod, c = mc(m), q = state.quiz;
+      if (q.done) {
+        const pct = Math.round(q.score / q.qs.length * 100);
+        return `<div class="center"><div style="font-size:64px;margin-bottom:16px">${pct >= 80 ? "\u{1F3C6}" : pct >= 60 ? "\u{1F4AA}" : "\u{1F4DA}"}</div><h2 style="font-size:32px;font-weight:900;color:${th.heading}">${pct >= 80 ? "Outstanding!" : pct >= 60 ? "Good Work" : "Keep Studying"}</h2><div class="sans" style="font-size:48px;font-weight:700;color:${c};margin:16px 0">${pct}%</div><div class="sans" style="font-size:15px;color:${th.textMuted};margin-bottom:32px">${q.score} of ${q.qs.length} correct on ${m.title}</div><div style="display:flex;gap:12px;justify-content:center"><button class="sans" onclick="startQuiz(state.mod)" style="padding:14px 28px;background:${c};border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:600">Retry Quiz</button><button class="sans" onclick="setMode('home')" style="padding:14px 28px;background:${th.cardHov};border:1px solid ${th.inputBdr};border-radius:10px;color:${th.textWarm};font-size:14px;font-weight:600">Dashboard</button></div></div>`
+      }
+
+      const cq = q.qs[q.cur], pct = ((q.cur + 1) / q.qs.length * 100);
+      const opts = cq.options.map((opt, i) => {
+        let bg = th.cardBg, bdr = th.cardBdr, tc = th.textWarm;
+        if (q.show) { if (i === cq.correct) { bg = th.okBg; bdr = th.okBdr; tc = th.okTxt } else if (i === q.sel) { bg = th.badBg; bdr = th.badBdr; tc = th.badTxt } }
+        return `<button class="quiz-option sans" onclick="quizAnswer(${i})" style="background:${bg};border-color:${bdr};color:${tc};cursor:${q.show ? "default" : "pointer"}"><span class="option-circle" style="border-color:${bdr}">${String.fromCharCode(65 + i)}</span>${esc(opt)}</button>`
+      }).join("");
+
+      const expl = q.show ? `<div style="margin-top:20px"><div class="sans" style="background:${th.accentBg};border:1px solid ${th.accentBdr};border-radius:10px;padding:20px;font-size:14px;line-height:1.7;color:${th.accentTxt};margin-bottom:16px">\u{1F4A1} ${esc(cq.explanation)}</div><button class="sans" onclick="nextQ()" style="width:100%;padding:14px;background:${c};border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:600">${q.cur + 1 >= q.qs.length ? "See Results" : "Next Question \u2192"}</button></div>` : "";
+
+      return `<div class="sans" style="display:flex;justify-content:space-between;margin-bottom:24px"><span style="font-size:13px;color:${th.textMuted}">Question ${q.cur + 1} of ${q.qs.length}</span><span style="font-size:13px;font-weight:700;color:${c}">Score: ${q.score}</span></div>
+<div class="progress-track" style="background:${th.progTrack}"><div class="progress-fill" style="width:${pct}%;background:${c}"></div></div>
+<h3 class="sans" style="font-size:18px;font-weight:600;line-height:1.6;color:${th.heading};margin-bottom:28px">${esc(cq.q)}</h3>
+<div style="display:grid;gap:10px">${opts}</div>${expl}`
+    }
+
+    function renderScenario(th) {
+      const sc = SCENARIOS[state.scIdx];
+      const points = sc.keyPoints.map((p, i) => {
+        const rev = state.revealed.includes(i);
+        return `<button class="reveal-btn sans" onclick="${rev ? "" : (`state.revealed.push(${i});render()`)}" style="background:${rev ? th.accentBg : th.cardBg};border-color:${rev ? th.accentBdr : th.secBdr};color:${rev ? th.accentTxt : th.textDim};cursor:${rev ? "default" : "pointer"}">${rev ? `\u2713 ${esc(p)}` : `Point ${i + 1} \u2014 tap to reveal`}</button>`
+      }).join("");
+
+      return `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px"><h2 style="margin:0;font-size:22px;font-weight:700;color:${th.heading}">\u26A1 ${sc.title}</h2><div class="sans" style="display:flex;align-items:center;gap:10px"><span style="font-size:32px;font-weight:700;font-variant-numeric:tabular-nums;color:${state.timerSec < 30 ? th.timerWarn : th.accent}">${fmt(state.timerSec)}</span><button class="sans" onclick="toggleTimer()" style="padding:8px 16px;background:${state.timerOn ? th.badBg : th.okBg};border:none;border-radius:8px;color:${state.timerOn ? th.badTxt : th.okTxt};font-size:12px;font-weight:700">${state.timerOn ? "PAUSE" : "START"}</button></div></div>
+<div class="sans" style="background:${th.cardBg};border:1px solid ${th.cardBdr};border-radius:12px;padding:24px;margin-bottom:28px;font-size:15px;line-height:1.8;color:${th.textWarm}">${esc(sc.scenario)}</div>
+<div class="sans" style="font-size:13px;color:${th.accentLt};margin-bottom:16px">Think through your answer, then reveal key points:</div>
+<div style="display:grid;gap:8px">${points}</div>
+<div class="sans center" style="margin-top:24px;font-size:13px;color:${th.textMuted}">${state.revealed.length} of ${sc.keyPoints.length} points revealed</div>`
+    }
+
+    function toggleDayExpand(i) { const idx = state.dayExpanded.indexOf(i); if (idx === -1) state.dayExpanded.push(i); else state.dayExpanded.splice(idx, 1); render() }
+    function toggleTbExpand(key) { const idx = state.tbExpanded.indexOf(key); if (idx === -1) state.tbExpanded.push(key); else state.tbExpanded.splice(idx, 1); render() }
+    function setTbChapter(i) { state.tbChapter = i; state.tbExpanded = []; render() }
+
+    function renderDayInLife(th) {
+      const cadenceColors = { "Daily / Weekly": "#0D6E6E", "Weekly / Monthly": "#1B3A5C", "Quarterly": "#7B2D26", "Monthly / Quarterly": "#8C5523" };
+      const items = DAY_IN_LIFE.map((item, i) => {
+        const expanded = state.dayExpanded.includes(i);
+        const cc = isDark() ? cadenceColors[item.cadence] : cadenceColors[item.cadence];
+        return `<div style="background:${th.cardBg};border:1px solid ${expanded ? cc : th.cardBdr};border-radius:12px;overflow:hidden;transition:all 0.3s">
+          <div class="card-accent" style="background:${cc}"></div>
+          <button class="sans" onclick="toggleDayExpand(${i})" style="width:100%;padding:20px 24px;background:none;border:none;text-align:left;cursor:pointer;display:flex;align-items:center;gap:16px">
+            <span style="font-size:28px">${item.icon}</span>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+                <span style="font-size:16px;font-weight:700;color:${th.heading}">${item.title}</span>
+                <span class="tag" style="background:${cc}22;border-color:${cc}44;color:${isDark() ? '#fff' : cc};font-size:10px;padding:3px 8px">${item.cadence}</span>
+              </div>
+              <div style="font-size:13px;color:${th.textMuted};line-height:1.5">${item.summary}</div>
+            </div>
+            <span style="color:${th.textMuted};font-size:18px;transition:transform 0.2s;transform:rotate(${expanded ? '180' : '0'}deg)">\u25BC</span>
+          </button>
+          ${expanded ? `<div style="padding:0 24px 24px">
+            <div style="background:${th.secBg};border:1px solid ${th.secBdr};border-radius:10px;padding:18px;margin-bottom:12px">
+              <div class="sans" style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${cc};font-weight:700;margin-bottom:8px">\uD83D\uDD0D The Detail</div>
+              <div class="sans" style="font-size:14px;line-height:1.8;color:${th.textWarm}">${esc(item.detail)}</div>
+            </div>
+            <div style="background:${th.hlBg};border:1px solid ${th.hlBdr};border-radius:10px;padding:18px">
+              <div class="sans" style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${th.accent};font-weight:700;margin-bottom:8px">\uD83C\uDFAF Your Strategy</div>
+              <div class="sans" style="font-size:14px;line-height:1.8;color:${th.textWarm}">${esc(item.strategy)}</div>
+            </div>
+          </div>` : ''}
+        </div>`
+      }).join("");
+
+      return `<div style="margin-bottom:32px">
+        <div class="sans" style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${th.accentLt};margin-bottom:8px">Role Immersion</div>
+        <h1 style="font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.2;color:${th.heading}">A Day in the Life</h1>
+        <p class="sans" style="font-size:14px;color:${th.textSec};margin-top:8px;line-height:1.6">How theoretical concepts turn into your daily, weekly, and quarterly responsibilities as Senior Manager.</p>
+        <div style="width:60px;height:2px;background:linear-gradient(90deg,transparent,${th.accent},transparent);margin:20px 0"></div>
+      </div>
+      <div style="display:grid;gap:12px">${items}</div>
+      <div class="sans center" style="margin-top:24px;padding:16px;background:${th.accentBg};border:1px solid ${th.accentBdr};border-radius:10px;font-size:13px;color:${th.accentTxt}">
+        \uD83D\uDCA1 <strong>Interview Tip:</strong> Reference these real workflows when answering behavioral questions. Show you understand the cadence and tactical realities of the role, not just the theory.
+      </div>`
+    }
+
+    function renderTextbook(th) {
+      const ch = TEXTBOOK[state.tbChapter];
+      const chapterTabs = TEXTBOOK.map((tb, i) => `<button class="tab sans" onclick="setTbChapter(${i})" style="background:${state.tbChapter === i ? th.accentBg : 'transparent'};border-bottom-color:${state.tbChapter === i ? th.accent : 'transparent'};color:${state.tbChapter === i ? th.accent : th.textMuted}">Ch ${tb.chapter}</button>`).join("");
+
+      const sections = ch.sections.map((sec, i) => {
+        const key = `${state.tbChapter}-${i}`;
+        const expanded = state.tbExpanded.includes(key);
+        return `<div style="background:${th.cardBg};border:1px solid ${expanded ? th.accentBdr : th.cardBdr};border-radius:10px;overflow:hidden">
+          <button class="sans" onclick="toggleTbExpand('${key}')" style="width:100%;padding:16px 20px;background:none;border:none;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:15px;font-weight:600;color:${th.heading}">${sec.heading}</span>
+            <span style="color:${th.textMuted};font-size:14px;transition:transform 0.2s;transform:rotate(${expanded ? '180' : '0'}deg)">\u25BC</span>
+          </button>
+          ${expanded ? `<div style="padding:0 20px 20px"><div class="sans" style="font-size:14px;line-height:1.9;color:${th.textWarm};background:${th.secBg};border:1px solid ${th.secBdr};border-radius:8px;padding:16px">${esc(sec.content)}</div></div>` : ''}
+        </div>`
+      }).join("");
+
+      return `<div style="margin-bottom:32px">
+        <div class="sans" style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${th.accentLt};margin-bottom:8px">Reference Material</div>
+        <h1 style="font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.2;color:${th.heading}">\uD83D\uDCD6 Study Guide</h1>
+        <p class="sans" style="font-size:14px;color:${th.textSec};margin-top:8px;line-height:1.6">Condensed textbook covering the foundations of Trust Bank Capital & Liquidity Management.</p>
+        <div style="width:60px;height:2px;background:linear-gradient(90deg,transparent,${th.accent},transparent);margin:20px 0"></div>
+      </div>
+      <div class="tabs" style="border-bottom-color:${th.cardBdr}">${chapterTabs}</div>
+      <div style="margin-bottom:16px">
+        <h2 style="font-size:20px;font-weight:700;color:${th.heading};margin-bottom:4px">Chapter ${ch.chapter}: ${ch.title}</h2>
+        <div class="sans" style="font-size:12px;color:${th.textMuted}">${ch.sections.length} sections \u2014 tap to expand</div>
+      </div>
+      <div style="display:grid;gap:10px">${sections}</div>
+      <div style="display:flex;gap:12px;margin-top:24px">
+        <button class="sans" onclick="setTbChapter(Math.max(0,state.tbChapter-1))" style="flex:1;padding:14px;background:${th.cardHov};border:1px solid ${th.inputBdr};border-radius:10px;color:${state.tbChapter===0?th.textDim:th.textWarm};font-size:14px;font-weight:600">\u2190 Previous Chapter</button>
+        <button class="sans" onclick="setTbChapter(Math.min(${TEXTBOOK.length-1},state.tbChapter+1))" style="flex:1;padding:14px;background:${th.accent};border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:600;opacity:${state.tbChapter===TEXTBOOK.length-1?0.4:1}">Next Chapter \u2192</button>
+      </div>`
+    }
+
+    // Initial render
+    render();
+  </script>
+</body>
+
+</html>
